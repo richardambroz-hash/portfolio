@@ -1,0 +1,1658 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="World-class portfolio – branding, motion, web. Case studies, služby, kontakt." />
+  <meta name="theme-color" content="#f7f8ff" />
+
+  <meta property="og:title" content="Tvoje Meno — Portfolio" />
+  <meta property="og:description" content="Prémiové portfolio s case studies a animáciami." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og.jpg" />
+
+  <title>Tvoje Meno — Portfolio</title>
+
+  <style>
+    /* =========================
+       RESET + BASE
+    ========================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+
+    /* =========================
+       THEME (LIGHT DEFAULT)
+    ========================== */
+    :root{
+      --bg: #f7f8ff;
+      --bg2:#ffffff;
+      --card:#ffffff;
+      --card2:#f2f4ff;
+      --text:#0c0f22;
+      --muted:#3d4161;
+      --muted2:#656a8f;
+
+      --line: rgba(12,15,34,.10);
+      --line2: rgba(12,15,34,.14);
+
+      --accent:#7c5cff;
+      --accent2:#19d3ff;
+      --accent3:#ff6aa2;
+      --good:#1bd98a;
+
+      --shadow: 0 22px 70px rgba(12,15,34,.12);
+      --shadow2: 0 12px 28px rgba(12,15,34,.10);
+
+      --r12: 12px;
+      --r16: 16px;
+      --r22: 22px;
+      --max: 1180px;
+
+      --gap: 18px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* DARK (optional toggle) */
+    [data-theme="dark"]{
+      --bg: #07070b;
+      --bg2:#0b0b12;
+      --card:#0f1020;
+      --card2:#0c0d17;
+      --text:#f2f3ff;
+      --muted:#b8bbd4;
+      --muted2:#7f83a6;
+      --line: rgba(255,255,255,.08);
+      --line2: rgba(255,255,255,.12);
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --shadow2: 0 10px 25px rgba(0,0,0,.35);
+    }
+
+    /* =========================
+       LAYOUT UTILITIES
+    ========================== */
+    .wrap{ width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .grid{ display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+    .stack{ display:flex; flex-direction:column; gap: 14px; }
+    .row{ display:flex; gap: 12px; align-items:center; flex-wrap: wrap; }
+    .muted{ color: var(--muted); }
+    .muted2{ color: var(--muted2); }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 12px; border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.65);
+      box-shadow: var(--shadow2);
+      font-size: 13px;
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+    [data-theme="dark"] .pill{ background: rgba(255,255,255,.08); }
+
+    .pill .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, var(--accent2), var(--accent));
+      box-shadow: 0 0 0 4px rgba(124,92,255,.14);
+    }
+
+    .btn{
+      border:1px solid var(--line2);
+      background: rgba(255,255,255,.78);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 14px;
+      display:inline-flex; align-items:center; justify-content:center;
+      gap: 10px;
+      cursor:pointer;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease);
+      box-shadow: var(--shadow2);
+      user-select:none;
+    }
+    [data-theme="dark"] .btn{ background: rgba(255,255,255,.08); color: var(--text); }
+
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(124,92,255,.45); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+
+    .btn.primary{
+      border-color: rgba(124,92,255,.55);
+      background:
+        radial-gradient(120% 160% at 25% 0%, rgba(25,211,255,.26), rgba(124,92,255,.18) 45%, rgba(255,106,162,.08) 75%, rgba(255,255,255,.78)),
+        rgba(255,255,255,.78);
+    }
+    [data-theme="dark"] .btn.primary{
+      background:
+        radial-gradient(120% 160% at 25% 0%, rgba(25,211,255,.26), rgba(124,92,255,.18) 45%, rgba(255,106,162,.08) 75%, rgba(255,255,255,.08)),
+        rgba(255,255,255,.08);
+    }
+
+    .btn.ghost{ background: transparent; box-shadow: none; }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--r22);
+      background:
+        radial-gradient(120% 120% at 10% 0%, rgba(25,211,255,.18), rgba(0,0,0,0) 55%),
+        radial-gradient(120% 120% at 90% 10%, rgba(255,106,162,.12), rgba(0,0,0,0) 60%),
+        linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    [data-theme="dark"] .card{
+      background:
+        radial-gradient(120% 120% at 10% 0%, rgba(124,92,255,.20), rgba(0,0,0,0) 55%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    }
+    .card .in{ padding: 18px; }
+
+    /* =========================
+       BACKGROUND (Aurora + Particles canvas)
+    ========================== */
+    body{
+      color: var(--text);
+      background:
+        radial-gradient(1000px 700px at 15% -10%, rgba(25,211,255,.22), transparent 55%),
+        radial-gradient(1100px 760px at 110% 20%, rgba(124,92,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 60% 110%, rgba(255,106,162,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x: hidden;
+    }
+
+    .aurora{
+      position: fixed;
+      inset: -30% -25%;
+      pointer-events:none;
+      z-index: 0;
+      filter: blur(42px);
+      opacity: .55;
+      background:
+        radial-gradient(closest-side at 25% 30%, rgba(25,211,255,.28), transparent 60%),
+        radial-gradient(closest-side at 70% 30%, rgba(124,92,255,.22), transparent 62%),
+        radial-gradient(closest-side at 55% 70%, rgba(255,106,162,.18), transparent 65%);
+      animation: auroraShift 10s var(--ease) infinite alternate;
+      transform: translate3d(0,0,0);
+    }
+    [data-theme="dark"] .aurora{ opacity: .25; }
+
+    @keyframes auroraShift{
+      0%{ transform: translate(-2%, -1%) scale(1); }
+      100%{ transform: translate(2%, 1%) scale(1.03); }
+    }
+
+    #fx{
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events:none;
+      opacity: .55;
+      mix-blend-mode: multiply;
+    }
+    [data-theme="dark"] #fx{ opacity: .35; mix-blend-mode: screen; }
+
+    main, header, footer { position: relative; z-index: 1; }
+
+    /* =========================
+       NAV
+    ========================== */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(16px);
+    }
+    [data-theme="dark"] .nav{ background: rgba(10,10,16,.55); }
+
+    .nav .bar{
+      display:flex; align-items:center; justify-content: space-between;
+      padding: 14px 0; gap: 14px;
+    }
+
+    .brand{ display:flex; align-items:center; gap: 10px; min-width: 220px; }
+    .logo{
+      width: 38px; height: 38px; border-radius: 14px;
+      background:
+        radial-gradient(120% 120% at 20% 10%, rgba(25,211,255,.9), rgba(124,92,255,.85) 45%, rgba(255,106,162,.35) 80%),
+        linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,.05));
+      border: 1px solid rgba(12,15,34,.18);
+      box-shadow: var(--shadow2);
+      position: relative;
+      overflow:hidden;
+    }
+    [data-theme="dark"] .logo{ border-color: rgba(255,255,255,.18); }
+
+    .logo::after{
+      content:"";
+      position:absolute; inset:-50%;
+      background: conic-gradient(from 90deg, rgba(255,255,255,0), rgba(255,255,255,.22), rgba(255,255,255,0));
+      animation: spin 7s linear infinite;
+      opacity:.75;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    .brand .t1{ font-weight: 850; letter-spacing: -.2px; }
+    .brand .t2{ font-size: 12px; color: var(--muted2); margin-top: 2px; }
+
+    .links{ display:flex; align-items:center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .link{
+      font-size: 13px;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: border-color .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
+    }
+    .link:hover{ color: var(--text); border-color: var(--line2); background: rgba(124,92,255,.06); }
+    .link.active{ color: var(--text); border-color: rgba(124,92,255,.40); background: rgba(124,92,255,.10); }
+
+    .navActions{ display:flex; align-items:center; gap: 10px; min-width: 220px; justify-content: flex-end; }
+    .menuBtn{ display:none; }
+
+    @media (max-width: 980px){
+      .brand{ min-width: unset; }
+      .navActions{ min-width: unset; }
+      .links{ display:none; }
+      .menuBtn{ display:inline-flex; }
+      .mobilePanel{ display:none; border-top: 1px solid var(--line); padding: 12px 0 16px 0; }
+      .mobilePanel.open{ display:block; }
+      .mobilePanel .links{ display:flex; justify-content: flex-start; }
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+    section{ padding: 56px 0; }
+    .hero{ padding: 34px 0 18px; }
+    .heroLeft{ grid-column: 1 / span 7; padding: 18px 0; }
+    .heroRight{ grid-column: 8 / span 5; }
+
+    @media (max-width: 980px){
+      .heroLeft, .heroRight{ grid-column: 1 / -1; }
+    }
+
+    .kicker{ display:flex; align-items:center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    .h1{
+      font-size: clamp(34px, 4vw, 58px);
+      line-height: 1.02;
+      margin: 0;
+      letter-spacing: -1px;
+    }
+    .h1 .grad{
+      background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead{
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 68ch;
+    }
+
+    .miniStats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    @media (max-width: 580px){ .miniStats{ grid-template-columns: 1fr; } }
+
+    .stat{
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,.72);
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .stat{ background: rgba(255,255,255,.04); }
+    .stat b{ font-size: 18px; }
+    .stat div{ font-size: 12px; color: var(--muted2); margin-top: 4px; }
+
+    .heroVisual{
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(900px 420px at 20% 0%, rgba(25,211,255,.24), rgba(0,0,0,0) 60%),
+        radial-gradient(700px 340px at 120% 20%, rgba(124,92,255,.18), rgba(0,0,0,0) 55%),
+        radial-gradient(700px 340px at 60% 90%, rgba(255,106,162,.14), rgba(0,0,0,0) 55%),
+        linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.60));
+      padding: 16px;
+      position: relative;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+    [data-theme="dark"] .heroVisual{
+      background:
+        radial-gradient(900px 420px at 20% 0%, rgba(124,92,255,.26), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    }
+
+    .chips{ display:flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .chip{
+      border:1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255,255,255,.70);
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .chip{ background: rgba(255,255,255,.04); box-shadow: none; }
+
+    /* Animated showreel orb */
+    .orbWrap{
+      margin-top: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.70);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position: relative;
+    }
+    [data-theme="dark"] .orbWrap{ background: rgba(255,255,255,.04); }
+
+    .orbTop{
+      display:flex; align-items:center; justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .orbStage{
+      display:grid; place-items:center;
+      padding: 18px;
+      min-height: 180px;
+    }
+    .orb{
+      width: 132px; height: 132px; border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(25,211,255,.65), rgba(124,92,255,.55) 45%, rgba(255,106,162,.30) 78%, rgba(255,255,255,.10) 95%);
+      filter: saturate(1.05);
+      position: relative;
+      box-shadow: 0 18px 45px rgba(124,92,255,.20), 0 12px 26px rgba(25,211,255,.18);
+      transform: translate3d(0,0,0);
+      animation: floaty 3.8s var(--ease) infinite alternate;
+    }
+    @keyframes floaty{
+      0%{ transform: translateY(0px); }
+      100%{ transform: translateY(-8px); }
+    }
+    .orb::before{
+      content:"";
+      position:absolute; inset:-18px;
+      border-radius: 999px;
+      background: conic-gradient(from 90deg, rgba(25,211,255,.0), rgba(25,211,255,.40), rgba(124,92,255,.40), rgba(255,106,162,.35), rgba(25,211,255,.0));
+      filter: blur(0px);
+      animation: spin 6s linear infinite;
+      opacity: .85;
+      mask: radial-gradient(circle, transparent 58%, black 60%);
+    }
+    .play{
+      position:absolute;
+      width: 52px; height: 52px;
+      border-radius: 18px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.85);
+      display:grid; place-items:center;
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .play{ background: rgba(255,255,255,.10); }
+    .play span{ font-size: 18px; transform: translateX(1px); }
+
+    /* =========================
+       SECTION HEAD
+    ========================== */
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content: space-between;
+      gap: 18px; margin-bottom: 18px;
+    }
+    .sectionHead h2{ margin: 0; font-size: 26px; letter-spacing: -.3px; }
+    .sectionHead p{ margin: 0; color: var(--muted); max-width: 74ch; line-height: 1.7; }
+
+    /* =========================
+       MARQUEE (animated)
+    ========================== */
+    .marquee{
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.70);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      padding: 12px 0;
+    }
+    [data-theme="dark"] .marquee{ background: rgba(255,255,255,.04); box-shadow: none; }
+    .track{
+      display:flex;
+      width: max-content;
+      gap: 14px;
+      align-items:center;
+      animation: marquee 18s linear infinite;
+      will-change: transform;
+    }
+    @keyframes marquee{
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marItem{
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.80);
+      color: var(--muted);
+      font-size: 13px;
+      box-shadow: var(--shadow2);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .marItem{ background: rgba(255,255,255,.06); box-shadow: none; }
+
+    /* =========================
+       PROJECTS
+    ========================== */
+    .filters{ display:flex; flex-wrap:wrap; gap:10px; margin: 10px 0 18px; }
+    .filterBtn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      color: var(--muted);
+      padding: 9px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .filterBtn{ background: rgba(255,255,255,.04); box-shadow:none; }
+
+    .filterBtn:hover{ transform: translateY(-1px); border-color: var(--line2); color: var(--text); }
+    .filterBtn.active{ border-color: rgba(124,92,255,.45); background: rgba(124,92,255,.10); color: var(--text); }
+
+    .projGrid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 980px){ .projGrid{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 620px){ .projGrid{ grid-template-columns: 1fr;} }
+
+    .proj{
+      border-radius: 20px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.78);
+      overflow:hidden;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+      cursor:pointer;
+      position: relative;
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .proj{ background: rgba(255,255,255,.03); box-shadow:none; }
+
+    .proj::before{
+      content:"";
+      position:absolute;
+      inset: 0;
+      background:
+        radial-gradient(700px 260px at 20% 0%, rgba(25,211,255,.18), transparent 62%),
+        radial-gradient(700px 260px at 110% 20%, rgba(124,92,255,.14), transparent 62%),
+        radial-gradient(700px 260px at 60% 110%, rgba(255,106,162,.10), transparent 62%);
+      opacity: .0;
+      transition: opacity .18s var(--ease);
+      pointer-events:none;
+    }
+    .proj:hover{ transform: translateY(-2px); border-color: rgba(124,92,255,.40); box-shadow: var(--shadow); }
+    .proj:hover::before{ opacity: 1; }
+
+    .thumb{
+      aspect-ratio: 16 / 10;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow:hidden;
+      background:
+        radial-gradient(600px 240px at 20% 0%, rgba(25,211,255,.22), transparent 60%),
+        radial-gradient(520px 220px at 110% 30%, rgba(124,92,255,.18), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+    }
+    [data-theme="dark"] .thumb{
+      background:
+        radial-gradient(600px 240px at 20% 0%, rgba(124,92,255,.32), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    }
+
+    .thumb .badge{
+      position:absolute; top: 10px; left: 10px;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.78);
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+    [data-theme="dark"] .thumb .badge{ background: rgba(0,0,0,.22); }
+
+    .thumb .mini{ position:absolute; inset:auto 12px 12px 12px; display:flex; gap: 8px; flex-wrap: wrap; }
+    .tag{
+      font-size: 11px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.80);
+      color: var(--muted);
+    }
+    [data-theme="dark"] .tag{ background: rgba(255,255,255,.05); }
+
+    .proj .body{ padding: 12px 12px 14px; position: relative; }
+    .proj h3{ margin: 0; font-size: 15px; letter-spacing: -.2px; }
+    .proj p{ margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .proj .meta{ margin-top: 10px; display:flex; justify-content: space-between; align-items:center; color: var(--muted2); font-size: 12px; }
+
+    /* =========================
+       SKILLS
+    ========================== */
+    .skillGrid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 980px){ .skillGrid{ grid-template-columns: 1fr; } }
+
+    .skill{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.75);
+      padding: 14px;
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .skill{ background: rgba(255,255,255,.03); box-shadow:none; }
+    .skillTop{ display:flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .skillTop b{ font-size: 14px; }
+    .skillTop span{ font-size: 12px; color: var(--muted2); }
+    .bar{
+      height: 10px; border-radius: 999px;
+      background: rgba(12,15,34,.06);
+      border:1px solid var(--line);
+      margin-top: 10px;
+      overflow:hidden;
+    }
+    [data-theme="dark"] .bar{ background: rgba(255,255,255,.06); }
+    .bar > i{
+      display:block; height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
+      transition: width 1s var(--ease);
+    }
+    .skill .sub{ margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    /* =========================
+       SERVICES / TESTI / FAQ / BLOG / CONTACT
+       (z tvojho pôvodného template – skrátené, ale profi)
+    ========================== */
+    .svcGrid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 980px){ .svcGrid{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 620px){ .svcGrid{ grid-template-columns: 1fr;} }
+
+    .svc{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.75);
+      padding: 14px;
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .svc{ background: rgba(255,255,255,.03); box-shadow:none; }
+    .svc b{ display:block; margin-top: 10px; }
+    .svc p{ margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .svc ul{ margin: 10px 0 0; padding-left: 16px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    .testi{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.75);
+      padding: 14px;
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .testi{ background: rgba(255,255,255,.03); box-shadow:none; }
+    .quote{ color: var(--muted); line-height: 1.8; font-size: 14px; margin: 0; }
+    .who{ margin-top: 10px; display:flex; justify-content: space-between; align-items:center; color: var(--muted2); font-size: 12px; }
+
+    .faq{ border:1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.75); overflow:hidden; box-shadow: var(--shadow2); }
+    [data-theme="dark"] .faq{ background: rgba(255,255,255,.03); box-shadow:none; }
+    .q{
+      width: 100%;
+      text-align:left;
+      padding: 14px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      cursor:pointer;
+      display:flex; justify-content: space-between; align-items:center; gap: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .a{ max-height: 0; overflow:hidden; transition: max-height .28s var(--ease); border-bottom: 1px solid var(--line); }
+    .a .pad{ padding: 0 14px 14px 14px; color: var(--muted); line-height: 1.75; font-size: 13px; }
+    .chev{ transition: transform .22s var(--ease); }
+    .q[aria-expanded="true"] .chev{ transform: rotate(180deg); }
+
+    .blogGrid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 980px){ .blogGrid{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 620px){ .blogGrid{ grid-template-columns: 1fr;} }
+
+    .post{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.75);
+      overflow:hidden;
+      cursor:pointer;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .post{ background: rgba(255,255,255,.03); box-shadow:none; }
+    .post:hover{ transform: translateY(-2px); border-color: rgba(25,211,255,.35); box-shadow: var(--shadow); }
+    .post .pthumb{
+      aspect-ratio: 16 / 9;
+      border-bottom:1px solid var(--line);
+      background:
+        radial-gradient(560px 220px at 25% 10%, rgba(25,211,255,.20), transparent 58%),
+        radial-gradient(520px 220px at 120% 40%, rgba(124,92,255,.16), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+    }
+    [data-theme="dark"] .post .pthumb{
+      background:
+        radial-gradient(560px 220px at 25% 10%, rgba(124,92,255,.28), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    }
+    .post .body{ padding: 12px 12px 14px; }
+    .post .meta{ font-size: 12px; color: var(--muted2); display:flex; justify-content: space-between; gap: 10px; }
+    .post h3{ margin: 8px 0 0; font-size: 15px; }
+    .post p{ margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 780px){ .form{ grid-template-columns: 1fr; } }
+    .field{ display:flex; flex-direction:column; gap: 8px; }
+    .field label{ font-size: 12px; color: var(--muted2); }
+    .field input, .field textarea{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.85);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 14px;
+      outline: none;
+      transition: border-color .18s var(--ease);
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .field input, [data-theme="dark"] .field textarea{ background: rgba(255,255,255,.04); box-shadow:none; }
+    .field input:focus, .field textarea:focus{ border-color: rgba(124,92,255,.55); }
+    .field textarea{ min-height: 128px; resize: vertical; grid-column: 1 / -1; }
+
+    footer{
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--line);
+    }
+    .foot{ display:flex; align-items:flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .toTop{
+      position: fixed;
+      right: 16px; bottom: 16px;
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity .2s var(--ease), transform .2s var(--ease);
+    }
+    .toTop.show{ opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* MODAL */
+    .modal{
+      position: fixed; inset: 0; display:none; z-index: 200;
+      background: rgba(12,15,34,.55);
+      backdrop-filter: blur(10px);
+      align-items:center; justify-content:center; padding: 18px;
+    }
+    [data-theme="dark"] .modal{ background: rgba(0,0,0,.60); }
+    .modal.open{ display:flex; }
+    .modalBox{
+      width: min(940px, 100%);
+      border-radius: 22px;
+      border:1px solid var(--line2);
+      background:
+        radial-gradient(900px 520px at 10% 0%, rgba(25,211,255,.18), transparent 60%),
+        radial-gradient(760px 420px at 120% 25%, rgba(124,92,255,.16), transparent 55%),
+        radial-gradient(760px 420px at 50% 110%, rgba(255,106,162,.12), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.70));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      max-height: min(86vh, 920px);
+      display:flex; flex-direction:column;
+    }
+    [data-theme="dark"] .modalBox{
+      background:
+        radial-gradient(900px 520px at 10% 0%, rgba(124,92,255,.22), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+    }
+    .modalTop{
+      display:flex; align-items:center; justify-content: space-between; gap: 12px;
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.70);
+    }
+    [data-theme="dark"] .modalTop{ background: rgba(0,0,0,.16); }
+    .modalTitle{ font-weight: 850; letter-spacing: -.2px; }
+    .closeBtn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 11px;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .closeBtn{ background: rgba(255,255,255,.06); box-shadow:none; }
+    .modalBody{ padding: 14px; overflow:auto; }
+    .modalGrid{ display:grid; grid-template-columns: 1.2fr .8fr; gap: 14px; }
+    @media (max-width: 980px){ .modalGrid{ grid-template-columns: 1fr; } }
+
+    .mock{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background:
+        radial-gradient(700px 320px at 20% 0%, rgba(25,211,255,.20), transparent 60%),
+        radial-gradient(600px 280px at 120% 20%, rgba(124,92,255,.16), transparent 55%),
+        radial-gradient(600px 280px at 60% 90%, rgba(255,106,162,.12), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+      min-height: 220px;
+    }
+    [data-theme="dark"] .mock{
+      background:
+        radial-gradient(700px 320px at 20% 0%, rgba(124,92,255,.26), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    }
+    .caseAside{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.75);
+      padding: 14px;
+      height: fit-content;
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .caseAside{ background: rgba(255,255,255,.03); box-shadow:none; }
+
+    .kv{ display:flex; flex-direction:column; gap: 10px; margin-top: 10px; }
+    .kv .pair{
+      display:flex; justify-content: space-between; gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 8px;
+    }
+    .kv .pair:last-child{ border-bottom:none; padding-bottom: 0; }
+    .kv .pair b{ color: var(--text); font-weight: 700; }
+
+    /* REVEAL */
+    .reveal{ opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
+    .reveal.show{ opacity: 1; transform: translateY(0); }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior: auto; }
+      .reveal{ opacity: 1; transform: none; transition: none; }
+      .logo::after, .orb::before, .orb{ animation: none; }
+      .aurora{ animation: none; }
+      .track{ animation: none; }
+      #fx{ display:none; }
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+  <div class="aurora" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap">
+      <div class="bar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div class="t1">Tvoje Meno</div>
+            <div class="t2 mono">Brand • Motion • Web • UI</div>
+          </div>
+        </div>
+
+        <nav class="links" aria-label="Hlavná navigácia">
+          <a class="link" href="#home">Home</a>
+          <a class="link" href="#work">Projekty</a>
+          <a class="link" href="#skills">Skillset</a>
+          <a class="link" href="#services">Služby</a>
+          <a class="link" href="#insights">Poznámky</a>
+          <a class="link" href="#contact">Kontakt</a>
+        </nav>
+
+        <div class="navActions">
+          <button class="btn ghost" id="themeBtn" type="button" aria-label="Prepínač témy">
+            <span class="mono">Theme</span><span aria-hidden="true">↻</span>
+          </button>
+          <button class="btn primary menuBtn" id="menuBtn" type="button">Menu</button>
+        </div>
+      </div>
+
+      <div class="mobilePanel" id="mobilePanel">
+        <nav class="links" aria-label="Mobilná navigácia">
+          <a class="link" href="#home">Home</a>
+          <a class="link" href="#work">Projekty</a>
+          <a class="link" href="#skills">Skillset</a>
+          <a class="link" href="#services">Služby</a>
+          <a class="link" href="#insights">Poznámky</a>
+          <a class="link" href="#contact">Kontakt</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="wrap">
+        <div class="grid">
+          <div class="heroLeft reveal">
+            <div class="kicker">
+              <span class="pill"><span class="dot"></span> Dostupný na spoluprácu</span>
+              <span class="pill mono">SK • Remote • 2025</span>
+            </div>
+
+            <h1 class="h1">
+              Robím <span class="grad" id="typed">branding</span>, ktorý vyzerá draho a funguje.
+            </h1>
+
+            <p class="lead">
+              Svetová úroveň = poriadna štruktúra, typografia a dôkaz. Preto je toto portfolio postavené na case studies:
+              problém → riešenie → proces → výsledok. Bez balastu.
+            </p>
+
+            <div class="row" style="margin-top:18px;">
+              <a class="btn primary" href="#work">⟡ Pozrieť projekty</a>
+              <a class="btn" href="#contact">✉ Napísať mi</a>
+              <a class="btn" href="assets/CV.pdf" download>⬇ CV (PDF)</a>
+            </div>
+
+            <div class="miniStats" aria-label="Rýchle čísla">
+              <div class="stat"><b class="mono"><span data-count="18">0</span>+</b><div>top výstupov (kurátorované)</div></div>
+              <div class="stat"><b class="mono"><span data-count="6">0</span>+</b><div>disciplín v jednom štýle</div></div>
+              <div class="stat"><b class="mono"><span data-count="100">0</span>%</b><div>detail, konzistencia, čistota</div></div>
+            </div>
+          </div>
+
+          <div class="heroRight reveal">
+            <div class="card">
+              <div class="in">
+                <div class="heroVisual">
+                  <div class="row" style="justify-content:space-between; align-items:flex-start;">
+                    <div class="stack" style="gap:8px;">
+                      <b style="font-size:16px;">Showreel (animované)</b>
+                      <span class="muted" style="font-size:13px; line-height:1.6;">
+                        Jemná animácia + micro-interactions. Keď pridáš reálne video, len vymeníš sekciu.
+                      </span>
+                    </div>
+                    <span class="pill mono">v2</span>
+                  </div>
+
+                  <div class="chips">
+                    <span class="chip">Illustrator</span>
+                    <span class="chip">Photoshop</span>
+                    <span class="chip">After Effects</span>
+                    <span class="chip">Figma</span>
+                    <span class="chip">HTML/CSS</span>
+                  </div>
+
+                  <div class="orbWrap" aria-label="Showreel preview">
+                    <div class="orbTop">
+                      <span class="pill mono">Preview</span>
+                      <button class="btn" id="openCaseDemo" type="button">Ukáž demo case study</button>
+                    </div>
+                    <div class="orbStage">
+                      <div class="orb" aria-hidden="true"></div>
+                      <div class="play" aria-hidden="true"><span>▶</span></div>
+                    </div>
+                  </div>
+
+                  <div class="row" style="margin-top:12px; justify-content:space-between;">
+                    <span class="muted2 mono">Tip: doplň svoje mockupy do assets/</span>
+                    <button class="btn" id="toggleFx" type="button">Animácie: ON/OFF</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Marquee -->
+        <div class="reveal" style="margin-top:14px;">
+          <div class="marquee" aria-label="Rýchly prehľad služieb">
+            <div class="track" id="track">
+              <!-- duplicated in JS for seamless loop -->
+              <span class="marItem">Brand identity</span>
+              <span class="marItem">Packaging</span>
+              <span class="marItem">Motion graphics</span>
+              <span class="marItem">Landing pages</span>
+              <span class="marItem">Design systems</span>
+              <span class="marItem">Typografia</span>
+              <span class="marItem">Mockups</span>
+              <span class="marItem">Export / prepress</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div class="stack" style="gap:6px;">
+            <h2>Projekty</h2>
+            <p>Klikni na kartu a otvorí sa case study. Filtre fungujú. Projekty sú data-driven (len upravíš JSON v JS).</p>
+          </div>
+          <div class="row">
+            <span class="pill"><span class="dot"></span> Kurátorované práce (kvalita > kvantita)</span>
+          </div>
+        </div>
+
+        <div class="filters reveal" id="filters"></div>
+        <div class="projGrid reveal" id="projects"></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div class="stack" style="gap:6px;">
+            <h2>Skillset</h2>
+            <p>Bar animácie sa spustia pri scrollovaní. Percentá si uprav podľa reality (neprestreľ).</p>
+          </div>
+          <div class="row"><span class="pill mono">Svetovo pôsobí: konzistencia + detail</span></div>
+        </div>
+
+        <div class="skillGrid reveal">
+          <div class="skill">
+            <div class="skillTop"><b>Branding & Typografia</b><span class="mono">90%</span></div>
+            <div class="bar"><i data-p="90"></i></div>
+            <div class="sub">Hierarchia, grid, typografia, logo systémy, konzistentné výstupy.</div>
+          </div>
+          <div class="skill">
+            <div class="skillTop"><b>Motion / After Effects</b><span class="mono">85%</span></div>
+            <div class="bar"><i data-p="85"></i></div>
+            <div class="sub">Timing, easing, čisté prechody, exporty pre social/YouTube.</div>
+          </div>
+          <div class="skill">
+            <div class="skillTop"><b>UI / Web vizuál</b><span class="mono">82%</span></div>
+            <div class="bar"><i data-p="82"></i></div>
+            <div class="sub">Komponenty, design system, landing page štruktúra, čitateľnosť.</div>
+          </div>
+          <div class="skill">
+            <div class="skillTop"><b>Print & Prepress</b><span class="mono">76%</span></div>
+            <div class="bar"><i data-p="76"></i></div>
+            <div class="sub">CMYK, spadávky, PDF export, príprava pre tlač bez failov.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div class="stack" style="gap:6px;">
+            <h2>Služby</h2>
+            <p>Keď toto máš v portfóliu, pôsobíš ako profík. Aj keď si študent.</p>
+          </div>
+          <div class="row"><span class="pill mono">Doručenie = exporty + pravidlá + poriadok</span></div>
+        </div>
+
+        <div class="svcGrid reveal">
+          <div class="svc">
+            <b>Branding / identita</b>
+            <p>Logo + systém: typografia, farby, pravidlá, šablóny, mockupy.</p>
+            <ul><li>logo set + varianty</li><li>mini brandbook</li><li>export pack</li></ul>
+          </div>
+          <div class="svc">
+            <b>Motion / promo</b>
+            <p>Intro/outro, kinetická typografia, ads, reels, formáty.</p>
+            <ul><li>AE projekt + render</li><li>9:16 / 1:1 / 16:9</li><li>sound basic</li></ul>
+          </div>
+          <div class="svc">
+            <b>Web / UI</b>
+            <p>Landing + komponenty, prehľadná štruktúra, hand-off.</p>
+            <ul><li>Figma prototyp</li><li>design system</li><li>exporty / špec</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section id="trust">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div class="stack" style="gap:6px;">
+            <h2>Dôvera</h2>
+            <p>2–3 testimonialy stačia. Podstatné je, aby zneli konkrétne.</p>
+          </div>
+          <div class="row"><span class="pill"><span class="dot"></span> Dôkaz > sľuby</span></div>
+        </div>
+
+        <div class="grid">
+          <div class="card reveal" style="grid-column: 1 / span 7;">
+            <div class="in">
+              <div class="row" style="justify-content:space-between;">
+                <b style="font-size:16px;">Testimonial</b>
+                <div class="row">
+                  <button class="btn" id="prevTesti" type="button">←</button>
+                  <button class="btn" id="nextTesti" type="button">→</button>
+                </div>
+              </div>
+              <div class="testi" id="testiBox" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <div class="card reveal" style="grid-column: 8 / span 5;">
+            <div class="in">
+              <b style="font-size:16px;">FAQ</b>
+              <div class="faq" id="faq" style="margin-top:12px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="insights">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div class="stack" style="gap:6px;">
+            <h2>Poznámky / mini články</h2>
+            <p>3 krátke články = vyzerá to svetovo. Ukážeš myslenie, nie len obrázky.</p>
+          </div>
+          <div class="row"><span class="pill mono">Voliteľné, ale silné.</span></div>
+        </div>
+
+        <div class="blogGrid reveal" id="blog"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="sectionHead reveal">
+          <div class="stack" style="gap:6px;">
+            <h2>Kontakt</h2>
+            <p>Form je pripravený na Netlify Forms (free). Na GitHub Pages to bez backendu neodosiela.</p>
+          </div>
+          <div class="row"><span class="pill"><span class="dot"></span> Odpoveď typicky do 24h</span></div>
+        </div>
+
+        <div class="card reveal">
+          <div class="in">
+            <form class="form" name="contact" method="POST" data-netlify="true">
+              <input type="hidden" name="form-name" value="contact" />
+
+              <div class="field">
+                <label for="name">Meno</label>
+                <input id="name" name="name" type="text" placeholder="Tvoje meno" required />
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="tvoj@email.sk" required />
+              </div>
+
+              <div class="field" style="grid-column:1/-1;">
+                <label for="subject">Predmet</label>
+                <input id="subject" name="subject" type="text" placeholder="Branding / Web / Motion" required />
+              </div>
+
+              <div class="field">
+                <label for="budget">Rozpočet (voliteľné)</label>
+                <input id="budget" name="budget" type="text" placeholder="napr. 150€ / dohodou" />
+              </div>
+
+              <div class="field">
+                <label for="deadline">Deadline (voliteľné)</label>
+                <input id="deadline" name="deadline" type="text" placeholder="napr. do 2 týždňov" />
+              </div>
+
+              <div class="field">
+                <label for="message">Správa</label>
+                <textarea id="message" name="message" placeholder="Stručne: čo potrebuješ, výstupy, kde sa to použije." required></textarea>
+              </div>
+
+              <div class="row" style="grid-column:1/-1; justify-content:space-between;">
+                <span class="pill mono">Email: tvoj@email.sk</span>
+                <button class="btn primary" type="submit">Odoslať</button>
+              </div>
+            </form>
+
+            <div class="row" style="margin-top:14px;">
+              <span class="pill mono">IG: @tvojprofil</span>
+              <span class="pill mono">Behance: behance.net/tvojprofil</span>
+              <span class="pill mono">GitHub: github.com/tvojprofil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div class="stack" style="gap:8px;">
+          <b>Tvoje Meno</b>
+          <span class="muted mono">© <span id="year"></span> • Portfolio</span>
+          <span class="muted" style="max-width:72ch; line-height:1.7; font-size:13px;">
+            Ak chceš “world-class” dojem: pridaj reálne mockupy + výsledok (čas/limit/porovnanie) pri každej case study.
+          </span>
+        </div>
+        <div class="row">
+          <a class="btn" href="#home">Home</a>
+          <a class="btn" href="#work">Projekty</a>
+          <a class="btn" href="#contact">Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toTop" id="toTop">
+    <button class="btn primary" type="button" aria-label="Späť hore">↑</button>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modalBox" role="document">
+      <div class="modalTop">
+        <div class="modalTitle" id="modalTitle">Case study</div>
+        <button class="closeBtn" id="closeModal" type="button">Zavrieť</button>
+      </div>
+      <div class="modalBody">
+        <div class="modalGrid">
+          <div class="stack">
+            <div class="mock" id="modalMock" aria-label="Vizualizácia projektu"></div>
+
+            <div class="card">
+              <div class="in">
+                <b style="font-size:16px;">Príbeh projektu</b>
+                <p class="muted" id="modalStory" style="line-height:1.85; margin: 10px 0 0;"></p>
+                <div class="row" style="margin-top:12px;" id="modalTags"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="in">
+                <b style="font-size:16px;">Kroky</b>
+                <div class="stack" id="modalSteps" style="margin-top:12px; gap:10px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="caseAside">
+            <b style="font-size:16px;">Výsledok</b>
+            <p class="muted" id="modalResult" style="line-height:1.8; margin: 8px 0 0;"></p>
+            <div class="kv" id="modalKV"></div>
+
+            <div class="row" style="margin-top:14px;">
+              <a class="btn primary" href="#contact">Chcem niečo podobné</a>
+              <button class="btn" id="copyCase" type="button">Skopírovať summary</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // DATA (upravíš len toto)
+    // =========================
+    const PROJECTS = [
+      {
+        id: "p1",
+        title: "Premium plechovka – branding + label",
+        subtitle: "Obalový dizajn so silnou typografiou a čistou hierarchiou.",
+        year: "2025",
+        category: ["Branding", "Print"],
+        tags: ["CMYK", "Mockup", "Typo", "Label"],
+        level: "Case study",
+        story: "Cieľ: obal, ktorý pôsobí draho a je čitateľný aj z diaľky. Minimalizmus, high-contrast typografia, konzistentný systém a pripravené exporty pre tlač.",
+        steps: [
+          "Audit referencií + definovanie hierarchie",
+          "3 smerovania layoutu + výber najčistejšieho",
+          "Typografický systém + kontrola čitateľnosti",
+          "Mockupy + export PDF pre tlač"
+        ],
+        result: "Hotový label systém + mockupy pre prezentáciu. Exporty pripravené na produkciu.",
+        kv: { "Rola": "Design, prepress", "Výstupy": "Label PDF + mockupy", "Čas": "2–4 dni", "Soft": "Illustrator, PS" }
+      },
+      {
+        id: "p2",
+        title: "Motion ident – intro pre video",
+        subtitle: "Krátka animácia s kinetickou typografiou a čistým timingom.",
+        year: "2025",
+        category: ["Motion"],
+        tags: ["AE", "Kinetic", "Timing"],
+        level: "Showreel",
+        story: "Cieľ: intro, ktoré je rýchle a zapamätateľné bez gýča. Timing, easing, čisté prechody, varianty pre formáty.",
+        steps: ["Storyboard + timing", "Kinetická typografia", "Color kontrola", "Exporty 9:16/1:1/16:9"],
+        result: "Použiteľné intro do reels aj YouTube + verzie pre rôzne formáty.",
+        kv: { "Rola": "Motion", "Výstupy": "MP4 + AE project", "Čas": "1–2 dni", "Soft": "After Effects" }
+      },
+      {
+        id: "p3",
+        title: "Web landing – UI návrh (premium)",
+        subtitle: "Moderný layout s jasným CTA a prehľadnou štruktúrou.",
+        year: "2025",
+        category: ["Web", "UI"],
+        tags: ["Figma", "Grid", "System"],
+        level: "Case study",
+        story: "Landing page, ktorá pôsobí ako produktová značka. Komponentový prístup, konzistentná typografia, sekcie ktoré dávajú zmysel.",
+        steps: ["IA + wireframe", "Komponenty", "Hero + proof + CTA", "Hand-off exporty"],
+        result: "Kompletný UI návrh pripravený na implementáciu.",
+        kv: { "Rola": "UI/UX", "Výstupy": "Figma + exporty", "Čas": "2–3 dni", "Soft": "Figma" }
+      }
+    ];
+    const FILTERS = ["Všetko", "Branding", "Print", "Motion", "Web", "UI"];
+
+    const TESTIMONIALS = [
+      { text: "Precízny detail a čistý layout. Vie obhájiť prečo to tak je.", who: "Mentor / učiteľ", role: "Konzultácia" },
+      { text: "Dodané rýchlo, exporty pripravené, bez chaosu.", who: "Klient", role: "Šablóny" },
+      { text: "Motion má tempo a pôsobí premium.", who: "Kolega", role: "Video" }
+    ];
+
+    const FAQ = [
+      { q: "Čo spraví najväčší rozdiel v portfóliu?", a: "Case studies. 3–6 top vecí. Ku každej: problém → riešenie → proces → výsledok + mockupy." },
+      { q: "Ako spravím formulár funkčný?", a: "Na GitHub Pages nie. Použi Netlify Forms alebo Formspree (bez backendu)." },
+      { q: "Koľko projektov je ideál?", a: "8–12 max, ale reálne top. Nevyplňuj to slabými vecami." }
+    ];
+
+    const BLOG = [
+      { date: "2025-11", tag: "Typografia", title: "Premium dizajn bez zbytočných efektov", desc: "Spacing, kontrast, hierarchia = 80% výsledku.", read: "Čítať (demo)" },
+      { date: "2025-10", tag: "Motion", title: "Easing & timing: čo robí animáciu profi", desc: "Ak je timing zlý, je to hneď lacné.", read: "Čítať (demo)" },
+      { date: "2025-09", tag: "Web", title: "Landing štruktúra ktorá funguje", desc: "Hero, proof, dôkaz, CTA. Jednoducho.", read: "Čítať (demo)" }
+    ];
+
+    // =========================
+    // HELPERS
+    // =========================
+    const $ = (s, r=document) => r.querySelector(s);
+    const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+    function esc(s){ return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m])); }
+
+    // =========================
+    // THEME
+    // =========================
+    const themeBtn = $("#themeBtn");
+    const savedTheme = localStorage.getItem("theme");
+    if(savedTheme) document.body.dataset.theme = savedTheme;
+
+    themeBtn.addEventListener("click", () => {
+      const next = document.body.dataset.theme === "dark" ? "light" : "dark";
+      document.body.dataset.theme = next;
+      localStorage.setItem("theme", next);
+    });
+
+    // =========================
+    // MOBILE MENU
+    // =========================
+    const menuBtn = $("#menuBtn");
+    const mobilePanel = $("#mobilePanel");
+    if(menuBtn){
+      menuBtn.addEventListener("click", ()=> mobilePanel.classList.toggle("open"));
+      $$("#mobilePanel a").forEach(a=>a.addEventListener("click", ()=> mobilePanel.classList.remove("open")));
+    }
+
+    // =========================
+    // TYPED
+    // =========================
+    const typedEl = $("#typed");
+    const words = ["branding", "motion", "web", "typografiu", "UI"];
+    let wi = 0;
+    setInterval(()=>{ wi=(wi+1)%words.length; typedEl.textContent = words[wi]; }, 1400);
+
+    // =========================
+    // COUNTERS
+    // =========================
+    function animateCount(el){
+      const target = Number(el.dataset.count || "0");
+      const dur = 900;
+      const t0 = performance.now();
+      function frame(t){
+        const p = Math.min(1, (t - t0) / dur);
+        const v = Math.floor(target * (p*p*(3-2*p)));
+        el.textContent = String(v);
+        if(p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // =========================
+    // REVEAL + SKILL BARS
+    // =========================
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add("show");
+          io.unobserve(e.target);
+          if(e.target.id === "skills"){
+            $$("#skills .bar > i").forEach(i => i.style.width = i.dataset.p + "%");
+          }
+          if(e.target.id === "home"){
+            $$("[data-count]").forEach(animateCount);
+          }
+        }
+      });
+    }, { threshold: 0.12 });
+    $$(".reveal").forEach(el => io.observe(el));
+    io.observe($("#home"));
+    io.observe($("#skills"));
+
+    // =========================
+    // SCROLL SPY + TOP BTN
+    // =========================
+    const links = $$(".link[href^='#']");
+    const sections = links.map(a => $(a.getAttribute("href"))).filter(Boolean);
+    const spy = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          links.forEach(a=>a.classList.remove("active"));
+          const id = "#" + e.target.id;
+          links.filter(a=>a.getAttribute("href")===id).forEach(a=>a.classList.add("active"));
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0.01 });
+    sections.forEach(s=>spy.observe(s));
+
+    const toTop = $("#toTop");
+    window.addEventListener("scroll", ()=>{
+      if(window.scrollY > 700) toTop.classList.add("show");
+      else toTop.classList.remove("show");
+    });
+    toTop.addEventListener("click", ()=> window.scrollTo({top:0, behavior:"smooth"}));
+
+    // =========================
+    // MARQUEE DUPLICATE (seamless)
+    // =========================
+    const track = $("#track");
+    track.innerHTML = track.innerHTML + track.innerHTML;
+
+    // =========================
+    // FILTERS + PROJECTS
+    // =========================
+    const filtersEl = $("#filters");
+    const projectsEl = $("#projects");
+    let activeFilter = "Všetko";
+
+    function renderFilters(){
+      filtersEl.innerHTML = FILTERS.map(f=>{
+        const cls = f===activeFilter ? "filterBtn active" : "filterBtn";
+        return `<button class="${cls}" type="button" data-filter="${esc(f)}">${esc(f)}</button>`;
+      }).join("");
+      $$("button[data-filter]", filtersEl).forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          activeFilter = btn.dataset.filter;
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function projMatches(p){
+      if(activeFilter === "Všetko") return true;
+      return (p.category || []).includes(activeFilter);
+    }
+
+    function renderProjects(){
+      const list = PROJECTS.filter(projMatches);
+      projectsEl.innerHTML = list.map(p=>{
+        const tags = (p.tags || []).slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+        const badge = p.level ? `<span class="badge">${esc(p.level)}</span>` : "";
+        return `
+          <article class="proj" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Otvoriť case study: ${esc(p.title)}">
+            <div class="thumb">
+              ${badge}
+              <div class="mini">${tags}</div>
+            </div>
+            <div class="body">
+              <h3>${esc(p.title)}</h3>
+              <p>${esc(p.subtitle)}</p>
+              <div class="meta">
+                <span class="mono">${esc(p.year || "")}</span>
+                <span>${esc((p.category||[]).join(" • "))}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      $$(".proj", projectsEl).forEach(card=>{
+        card.addEventListener("click", ()=> openCase(card.dataset.id));
+        card.addEventListener("keydown", (e)=>{
+          if(e.key === "Enter" || e.key === " ") { e.preventDefault(); openCase(card.dataset.id); }
+        });
+      });
+    }
+
+    // =========================
+    // TESTIMONIALS
+    // =========================
+    const testiBox = $("#testiBox");
+    let ti = 0;
+    function renderTesti(){
+      const t = TESTIMONIALS[ti];
+      testiBox.innerHTML = `
+        <p class="quote">“${esc(t.text)}”</p>
+        <div class="who">
+          <span><b style="color:var(--text)">${esc(t.who)}</b> • ${esc(t.role)}</span>
+          <span class="mono">★ ★ ★ ★ ★</span>
+        </div>
+      `;
+    }
+    $("#prevTesti").addEventListener("click", ()=>{ ti=(ti-1+TESTIMONIALS.length)%TESTIMONIALS.length; renderTesti(); });
+    $("#nextTesti").addEventListener("click", ()=>{ ti=(ti+1)%TESTIMONIALS.length; renderTesti(); });
+
+    // =========================
+    // FAQ
+    // =========================
+    const faqEl = $("#faq");
+    function renderFaq(){
+      faqEl.innerHTML = FAQ.map((x, idx)=>`
+        <button class="q" type="button" aria-expanded="false" aria-controls="a${idx}">
+          <span>${esc(x.q)}</span><span class="chev" aria-hidden="true">⌄</span>
+        </button>
+        <div class="a" id="a${idx}"><div class="pad">${esc(x.a)}</div></div>
+      `).join("");
+
+      const qs = $$(".q", faqEl);
+      qs.forEach((btn)=>{
+        btn.addEventListener("click", ()=>{
+          const expanded = btn.getAttribute("aria-expanded") === "true";
+          qs.forEach(b=>{
+            b.setAttribute("aria-expanded","false");
+            const nxt = b.nextElementSibling;
+            if(nxt && nxt.classList.contains("a")) nxt.style.maxHeight = "0px";
+          });
+          if(!expanded){
+            btn.setAttribute("aria-expanded","true");
+            const panel = btn.nextElementSibling;
+            panel.style.maxHeight = panel.scrollHeight + "px";
+          }
+        });
+      });
+    }
+
+    // =========================
+    // BLOG
+    // =========================
+    const blogEl = $("#blog");
+    function renderBlog(){
+      blogEl.innerHTML = BLOG.map(p=>`
+        <article class="post" tabindex="0" role="button" aria-label="${esc(p.title)}">
+          <div class="pthumb"></div>
+          <div class="body">
+            <div class="meta"><span class="mono">${esc(p.date)}</span><span>${esc(p.tag)}</span></div>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.desc)}</p>
+            <div class="row" style="margin-top:10px; justify-content:space-between;">
+              <span class="muted2 mono">${esc(p.read)}</span><span aria-hidden="true">→</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================
+    // MODAL CASE STUDY
+    // =========================
+    const modal = $("#modal");
+    const closeModalBtn = $("#closeModal");
+    const modalTitle = $("#modalTitle");
+    const modalStory = $("#modalStory");
+    const modalSteps = $("#modalSteps");
+    const modalResult = $("#modalResult");
+    const modalTags = $("#modalTags");
+    const modalKV = $("#modalKV");
+    const copyCase = $("#copyCase");
+
+    function openCase(id){
+      const p = PROJECTS.find(x=>x.id===id) || PROJECTS[0];
+      modalTitle.textContent = p.title;
+      modalStory.textContent = p.story;
+      modalResult.textContent = p.result;
+
+      modalTags.innerHTML = (p.tags || []).map(t=>`<span class="pill mono">${esc(t)}</span>`).join("");
+      modalSteps.innerHTML = (p.steps || []).map(s=>`<div class="pill" style="justify-content:space-between;"><span>${esc(s)}</span><span class="mono">✓</span></div>`).join("");
+      modalKV.innerHTML = Object.entries(p.kv || {}).map(([k,v])=>`<div class="pair"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeCase(){
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+    }
+    closeModalBtn.addEventListener("click", closeCase);
+    modal.addEventListener("click", (e)=>{ if(e.target === modal) closeCase(); });
+    window.addEventListener("keydown", (e)=>{ if(e.key==="Escape" && modal.classList.contains("open")) closeCase(); });
+
+    $("#openCaseDemo").addEventListener("click", ()=> openCase(PROJECTS[0].id));
+
+    copyCase.addEventListener("click", async ()=>{
+      const text = `CASE STUDY: ${modalTitle.textContent}\n---\n${modalStory.textContent}\n\nVýsledok: ${modalResult.textContent}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        copyCase.textContent = "Skopírované ✓";
+        setTimeout(()=> copyCase.textContent = "Skopírovať summary", 1200);
+      }catch(e){ alert("Nepodarilo sa skopírovať."); }
+    });
+
+    // =========================
+    // PARTICLES (animated background)
+    // =========================
+    const canvas = $("#fx");
+    const ctx = canvas.getContext("2d", { alpha: true });
+    let W=0,H=0, DPR=Math.min(2, window.devicePixelRatio||1);
+    let particles = [];
+    let fxOn = true;
+
+    function resize(){
+      W = canvas.clientWidth = window.innerWidth;
+      H = canvas.clientHeight = window.innerHeight;
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+    }
+    window.addEventListener("resize", resize);
+
+    function rnd(a,b){ return a + Math.random()*(b-a); }
+    function initParticles(){
+      const n = Math.floor(Math.min(70, Math.max(35, W/22)));
+      particles = Array.from({length:n}, ()=>({
+        x: rnd(0,W), y: rnd(0,H),
+        vx: rnd(-0.25,0.25), vy: rnd(-0.20,0.20),
+        r: rnd(1.0, 2.2),
+        a: rnd(0.05, 0.14)
+      }));
+    }
+
+    function step(){
+      if(!fxOn){ requestAnimationFrame(step); return; }
+      ctx.clearRect(0,0,W,H);
+
+      // soft links
+      for(let i=0;i<particles.length;i++){
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x< -20) p.x = W+20; if(p.x>W+20) p.x = -20;
+        if(p.y< -20) p.y = H+20; if(p.y>H+20) p.y = -20;
+
+        // draw particle
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(124,92,255,${p.a})`;
+        ctx.fill();
+
+        // connect
+        for(let j=i+1;j<particles.length;j++){
+          const q = particles[j];
+          const dx = p.x-q.x, dy=p.y-q.y;
+          const d2 = dx*dx+dy*dy;
+          if(d2 < 140*140){
+            const t = 1 - (Math.sqrt(d2)/140);
+            ctx.strokeStyle = `rgba(25,211,255,${0.05*t})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x,p.y);
+            ctx.lineTo(q.x,q.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    const toggleFx = $("#toggleFx");
+    toggleFx.addEventListener("click", ()=>{
+      fxOn = !fxOn;
+      canvas.style.display = fxOn ? "block" : "none";
+      toggleFx.textContent = fxOn ? "Animácie: ON/OFF" : "Animácie vypnuté";
+    });
+
+    // init
+    $("#year").textContent = new Date().getFullYear();
+    renderFilters(); renderProjects(); renderTesti(); renderFaq(); renderBlog();
+
+    resize();
+    initParticles();
+    step();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Tvoje Meno",
+    "jobTitle":"Digital Media Designer",
+    "url":"https://richardambroz-hash.github.io/portfolio/",
+    "sameAs":[
+      "https://instagram.com/tvojprofil",
+      "https://behance.net/tvojprofil",
+      "https://github.com/tvojprofil"
+    ]
+  }
+  </script>
+</body>
+</html>
